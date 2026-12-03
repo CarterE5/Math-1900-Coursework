@@ -5,6 +5,7 @@
 // discriminant (b^2 - 4ac) to determine how many real roots each one has.
 
 #include <iostream>
+#include <limits>
 using namespace std;
 
 // Returns the number of real roots (0, 1, or 2) of ax^2 + bx + c = 0,
@@ -34,14 +35,26 @@ int main()
     // Ask the user for the coefficients of each equation.
     for (int i = 0; i < NUM_EQUATIONS; i++)
     {
-        cout << "Enter a, b, and c for equation " << (i + 1) << ": ";
-        cin >> a[i] >> b[i] >> c[i];
-
-        // a cannot be 0, or the equation is not quadratic.
-        while (a[i] == 0)
+        while (true)
         {
-            cout << "a cannot be 0. Enter a again: ";
-            cin >> a[i];
+            cout << "Enter a, b, and c for equation " << (i + 1) << ": ";
+
+            if (!(cin >> a[i] >> b[i] >> c[i]))
+            {
+                // Input was not a number: clear the error and discard the line.
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Please enter numbers only." << endl;
+            }
+            else if (a[i] == 0)
+            {
+                // a cannot be 0, or the equation is not quadratic.
+                cout << "a cannot be 0 (the equation would not be quadratic)." << endl;
+            }
+            else
+            {
+                break;   // valid input
+            }
         }
     }
 
